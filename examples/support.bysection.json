@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "intake",
+      "position": {
+        "x": 0,
+        "y": 100
+      },
+      "data": {
+        "label": "New request"
+      },
+      "type": "card",
+      "width": 200,
+      "height": 84
+    },
+    {
+      "id": "triage",
+      "position": {
+        "x": 264,
+        "y": 100
+      },
+      "data": {
+        "label": "Triage"
+      },
+      "type": "card",
+      "width": 200,
+      "height": 84
+    },
+    {
+      "id": "urgent",
+      "position": {
+        "x": 574,
+        "y": 0
+      },
+      "data": {
+        "label": "Page on-call"
+      },
+      "type": "card",
+      "width": 200,
+      "height": 84
+    },
+    {
+      "id": "queue",
+      "position": {
+        "x": 574,
+        "y": 200
+      },
+      "data": {
+        "label": "Support queue"
+      },
+      "type": "card",
+      "width": 200,
+      "height": 84
+    },
+    {
+      "id": "confirm",
+      "position": {
+        "x": 888,
+        "y": 100
+      },
+      "data": {
+        "label": "Confirm resolution"
+      },
+      "type": "card",
+      "width": 246,
+      "height": 84
+    }
+  ],
+  "edges": [
+    {
+      "id": "a",
+      "source": "intake",
+      "target": "triage"
+    },
+    {
+      "id": "b",
+      "source": "triage",
+      "target": "urgent",
+      "label": "Urgent"
+    },
+    {
+      "id": "c",
+      "source": "triage",
+      "target": "queue",
+      "label": "Routine"
+    },
+    {
+      "id": "d",
+      "source": "urgent",
+      "target": "confirm"
+    },
+    {
+      "id": "e",
+      "source": "queue",
+      "target": "confirm"
+    }
+  ],
+  "strokes": [],
+  "brief": {
+    "purpose": "Route requests by urgency and confirm the resolution with the customer."
+  }
+}

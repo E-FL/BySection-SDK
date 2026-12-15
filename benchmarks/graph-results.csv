@@ -1,0 +1,40 @@
+Scene,Renderer,Measure,Unit,Median,Min,Max,Trial 1,Trial 2,Trial 3,Trial 4,Trial 5,Trial 6
+updates,React Flow,Elapsed,ms,1776.15,1721.50,1838.40,1727.70,1788.70,1764.10,1788.20,1838.40,1721.50
+fit,React Flow,Elapsed,ms,377.95,364.50,392.80,392.80,378.90,377.00,364.50,376.60,387.60
+sweep,React Flow,Elapsed,ms,1024.3,964.10,1056.60,1049.40,1056.60,1006.80,978.10,964.10,1041.80
+fit,React Flow,Retained JavaScript heap,MiB,84.99,84.88,85.10,85.10,85.09,84.89,84.89,84.88,85.09
+pan,React Flow,Open,ms,294.6,275.80,347.20,308.00,347.20,310.70,275.80,281.20,278.40
+pan,React Flow,Elapsed,ms,1475.2,1445.50,1486.80,1485.50,1474.50,1475.90,1445.50,1486.80,1467.20
+pan,React Flow,Retained JavaScript heap,MiB,57.25,57.25,57.25,57.25,57.25,57.25,57.25,57.25,57.25
+zoom,React Flow,Open,ms,105.25,100.60,125.60,103.90,103.80,125.60,100.60,106.60,110.80
+zoom,React Flow,Elapsed,ms,1343.5,1341.70,1347.90,1346.30,1343.40,1343.60,1343.00,1347.90,1341.70
+zoom,React Flow,Retained JavaScript heap,MiB,4.46,4.46,4.47,4.47,4.46,4.46,4.46,4.46,4.47
+drag,React Flow,Open,ms,110.9,101.10,121.90,101.10,121.90,110.80,112.70,106.80,111.00
+drag,React Flow,Elapsed,ms,614.3,610.90,616.50,616.20,610.90,615.50,613.00,613.10,616.50
+drag,React Flow,Retained JavaScript heap,MiB,4.68,4.68,4.68,4.68,4.68,4.68,4.68,4.68,4.68
+updates,BySection Standard,Elapsed,ms,1178,1091.50,1363.50,1091.50,1197.60,1269.40,1158.40,1108.60,1363.50
+fit,BySection Standard,Elapsed,ms,263.8,255.90,287.80,287.80,255.90,264.20,263.40,261.70,265.20
+sweep,BySection Standard,Elapsed,ms,1185.15,1158.80,1537.80,1178.90,1219.10,1191.40,1158.80,1172.20,1537.80
+fit,BySection Standard,Retained JavaScript heap,MiB,32.92,32.64,33.22,33.22,33.10,32.64,33.12,32.70,32.74
+pan,BySection Standard,Open,ms,73.4,71.70,82.40,82.40,73.40,82.20,73.40,71.70,73.30
+pan,BySection Standard,Elapsed,ms,1376.25,1371.00,1391.00,1391.00,1371.00,1382.60,1376.70,1375.80,1372.60
+pan,BySection Standard,Retained JavaScript heap,MiB,16.63,16.62,16.63,16.62,16.63,16.63,16.63,16.63,16.63
+zoom,BySection Standard,Open,ms,33,26.20,34.30,34.30,26.20,33.00,33.00,31.40,33.10
+zoom,BySection Standard,Elapsed,ms,1348.8,1343.90,1353.30,1343.90,1352.40,1353.30,1349.00,1348.60,1347.70
+zoom,BySection Standard,Retained JavaScript heap,MiB,3.43,3.43,3.43,3.43,3.43,3.43,3.43,3.43,3.43
+drag,BySection Standard,Open,ms,33.3,27.60,36.50,35.80,36.50,31.60,27.60,30.30,35.00
+drag,BySection Standard,Elapsed,ms,615.75,612.60,637.70,615.50,637.70,621.40,615.10,612.60,616.00
+drag,BySection Standard,Retained JavaScript heap,MiB,3.32,3.32,3.32,3.32,3.32,3.32,3.32,3.32,3.32
+updates,BySection WebGL,Elapsed,ms,330.05,328.40,334.00,334.00,330.80,333.90,328.40,329.30,328.40
+fit,BySection WebGL,Elapsed,ms,12.9,8.10,14.30,12.40,8.10,14.30,13.40,11.50,13.70
+sweep,BySection WebGL,Elapsed,ms,665.35,662.50,667.70,667.10,663.90,667.70,666.60,664.10,662.50
+fit,BySection WebGL,Retained JavaScript heap,MiB,8.89,8.89,8.89,8.89,8.89,8.89,8.89,8.89,8.89
+pan,BySection WebGL,Open,ms,81.75,77.90,83.50,79.30,83.20,81.50,83.50,82.00,77.90
+pan,BySection WebGL,Elapsed,ms,1402.2,1378.50,1427.20,1390.10,1420.00,1427.20,1378.50,1413.10,1391.30
+pan,BySection WebGL,Retained JavaScript heap,MiB,15.04,15.04,15.04,15.04,15.04,15.04,15.04,15.04,15.04
+zoom,BySection WebGL,Open,ms,59.2,55.70,83.80,58.40,55.70,83.80,60.00,62.60,56.70
+zoom,BySection WebGL,Elapsed,ms,1396.1,1387.90,1437.10,1400.70,1394.30,1437.10,1397.90,1392.80,1387.90
+zoom,BySection WebGL,Retained JavaScript heap,MiB,3.17,3.17,3.18,3.17,3.18,3.17,3.17,3.18,3.18
+drag,BySection WebGL,Open,ms,60.7,51.40,69.80,69.80,55.40,68.20,66.00,51.40,54.30
+drag,BySection WebGL,Elapsed,ms,1210.9,1203.50,1218.10,1211.30,1210.50,1213.10,1218.10,1210.20,1203.50
+drag,BySection WebGL,Retained JavaScript heap,MiB,3.49,3.49,3.49,3.49,3.49,3.49,3.49,3.49,3.49

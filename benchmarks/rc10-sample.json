@@ -1,0 +1,141 @@
+{
+  "browser": "158.0.8127.109",
+  "platform": "win32",
+  "dependencies": {
+    "@babylonjs/core": "9.40.0",
+    "esbuild": "0.28.2",
+    "konva": "10.14.0",
+    "pixi.js": "8.23.0",
+    "three": "0.187.0",
+    "playwright": "1.65.1",
+    "@xyflow/react": "13.1.0"
+  },
+  "runs": [
+    {
+      "round": 1,
+      "engine": "React Flow",
+      "drag": 597.0999999940395,
+      "navigate": 366.09999999403954,
+      "heapMiB": 6.237995147705078
+    },
+    {
+      "round": 1,
+      "engine": "BySection Standard",
+      "drag": 604.0999999940395,
+      "navigate": 406.80000001192093,
+      "heapMiB": 4.221775054931641
+    },
+    {
+      "round": 1,
+      "engine": "BySection WebGL",
+      "drag": 1215.0999999940395,
+      "navigate": 429.90000000596046,
+      "heapMiB": 3.2343788146972656
+    },
+    {
+      "round": 2,
+      "engine": "BySection Standard",
+      "drag": 604.0999999940395,
+      "navigate": 407.40000000596046,
+      "heapMiB": 4.221729278564453
+    },
+    {
+      "round": 2,
+      "engine": "BySection WebGL",
+      "drag": 1194.2999999821186,
+      "navigate": 414,
+      "heapMiB": 3.2343788146972656
+    },
+    {
+      "round": 2,
+      "engine": "React Flow",
+      "drag": 604.0999999940395,
+      "navigate": 359.30000001192093,
+      "heapMiB": 6.235038757324219
+    },
+    {
+      "round": 3,
+      "engine": "BySection WebGL",
+      "drag": 1187.199999988079,
+      "navigate": 396.09999999403954,
+      "heapMiB": 3.234355926513672
+    },
+    {
+      "round": 3,
+      "engine": "React Flow",
+      "drag": 596.8999999761581,
+      "navigate": 372.59999999403954,
+      "heapMiB": 6.238471984863281
+    },
+    {
+      "round": 3,
+      "engine": "BySection Standard",
+      "drag": 624.5,
+      "navigate": 400.90000000596046,
+      "heapMiB": 4.2216949462890625
+    },
+    {
+      "round": 4,
+      "engine": "React Flow",
+      "drag": 597,
+      "navigate": 345.5,
+      "heapMiB": 6.235797882080078
+    },
+    {
+      "round": 4,
+      "engine": "BySection Standard",
+      "drag": 604,
+      "navigate": 386.40000000596046,
+      "heapMiB": 4.220432281494141
+    },
+    {
+      "round": 4,
+      "engine": "BySection WebGL",
+      "drag": 1187.5,
+      "navigate": 414.60000002384186,
+      "heapMiB": 3.234172821044922
+    },
+    {
+      "round": 5,
+      "engine": "BySection Standard",
+      "drag": 597.0999999940395,
+      "navigate": 407.2999999821186,
+      "heapMiB": 4.2210693359375
+    },
+    {
+      "round": 5,
+      "engine": "BySection WebGL",
+      "drag": 1208.199999988079,
+      "navigate": 451.59999999403954,
+      "heapMiB": 3.2343788146972656
+    },
+    {
+      "round": 5,
+      "engine": "React Flow",
+      "drag": 625.0999999940395,
+      "navigate": 412.09999999403954,
+      "heapMiB": 6.238155364990234
+    },
+    {
+      "round": 6,
+      "engine": "BySection WebGL",
+      "drag": 1513.9000000059605,
+      "navigate": 484.40000000596046,
+      "heapMiB": 3.234355926513672
+    },
+    {
+      "round": 6,
+      "engine": "React Flow",
+      "drag": 631.8000000119209,
+      "navigate": 371.7999999821186,
+      "heapMiB": 6.231601715087891
+    },
+    {
+      "round": 6,
+      "engine": "BySection Standard",
+      "drag": 611,
+      "navigate": 618,
+      "heapMiB": 4.2208404541015625
+    }
+  ]
+}

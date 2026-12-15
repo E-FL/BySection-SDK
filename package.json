@@ -1,0 +1,26 @@
+{
+  "name": "bysection-sdk-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "cd examples && node verify.mjs && node render.mjs && cd .. && node benchmarks/check.mjs",
+    "bench:graphs": "node benchmarks/graphs.mjs",
+    "bench:spatial": "node benchmarks/run.mjs --measure"
+  },
+  "dependencies": {
+    "@e-fl/bysection": "https://github.com/E-FL/BySection-SDK/releases/download/v0.9.0-rc.10/e-fl-bysection-0.9.0-rc.10.tgz",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "pdf-lib": "1.17.1"
+  },
+  "devDependencies": {
+    "@babylonjs/core": "9.40.0",
+    "esbuild": "0.28.2",
+    "konva": "10.14.0",
+    "pixi.js": "8.23.0",
+    "three": "0.187.0",
+    "playwright": "1.65.1",
+    "@xyflow/react": "13.1.0"
+  }
+}
