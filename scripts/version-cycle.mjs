@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import semver from 'semver';
+import { branchUpdates, empty, isDevelopment, nextDevelopmentVersion } from './release-policy.mjs';
 
 const run = (bin, ...args) => execFileSync(bin, args, { encoding: 'utf8', stdio: ['ignore','pipe','inherit'] }).trim();
 const git = (...args) => run('git', ...args);
@@ -10,17 +11,11 @@ const manifest = file('package.json');
 const sdk = manifest.name === 'bysection-sdk-examples';
 const repo = 'E-FL/' + (sdk ? 'BySection-SDK' : 'BySection');
 const workflow = sdk ? 'verify.yml' : 'bysection.yml';
-const empty = sha => !sha || /^0+$/.test(sha);
 const read = (sha, path) => git('show', sha + ':' + path);
 const versionOf = pkg => pkg.version ?? pkg.dependencies?.['@e-fl/bysection']?.match(/\/download\/v([^/]+)\//)?.[1];
 const note = version => 'releases/' + version + '.md';
 const needed = (ok, message) => { if (!ok) throw Error(message); };
 
-function next(current) {
-  const match = /^(.*)\.dev\.(\d+)$/.exec(current);
-  if (match) return match[1] + '.dev.' + (Number(match[2]) + 1);
-  return semver.prerelease(current) ? current + '.dev.1' : semver.inc(current,'patch') + '-dev.1';
-}
 function issue(number) {
   needed(/^[1-9]\d*$/.test(number), 'Provide a GitHub issue number.');
   const item = JSON.parse(gh('api','repos/'+repo+'/issues/'+number));
@@ -30,7 +25,7 @@ function issue(number) {
 function prepare(number, exact) {
   needed(git('branch','--show-current') === 'development', 'Switch to development first.');
   const current = versionOf(manifest);
-  const version = exact || next(current);
+  const version = exact || nextDevelopmentVersion(current);
   needed(semver.valid(version) === version && semver.gt(version,current), 'Choose a higher semantic version.');
   needed(!existsSync(note(version)), 'This version already has a change record.');
   const ticket = issue(number);
@@ -62,9 +57,7 @@ function check(base, head) {
   console.log('Verified '+repo+' '+previous+' -> '+version+' with ticket #'+ticket);
 }
 function prePush(remote) {
-  for (const line of readFileSync(0,'utf8').trim().split(/\r?\n/).filter(Boolean)) {
-    const [,head,ref,old] = line.split(' ');
-    if (!ref.startsWith('refs/heads/') || empty(head)) continue;
+  for (const {head,ref,old} of branchUpdates(readFileSync(0,'utf8'))) {
     const branch = ref.slice(11);
     if (semver.valid(branch)) {
       needed(empty(old) && JSON.parse(read(head,'package.json')).version===branch &&
@@ -72,7 +65,6 @@ function prePush(remote) {
         'A release branch must be a new snapshot of the matching development commit.');
       continue;
     }
-    needed(branch!=='main','Work on development. main is retained for historical links.');
     const base = empty(old) ? git('merge-base',remote+'/'+(branch==='development'?'main':'development'),head) : old;
     check(base,head);
   }
@@ -80,7 +72,7 @@ function prePush(remote) {
 function cut() {
   const version = manifest.version;
   needed(git('branch','--show-current')==='development' && !git('status','--porcelain'), 'Use a clean development checkout.');
-  needed(semver.valid(version) && !/(?:-|\.)dev\./.test(version), 'Prepare a numbered release version first.');
+  needed(semver.valid(version) && !isDevelopment(version), 'Prepare a numbered release version first.');
   const sha = git('rev-parse','HEAD');
   needed(git('ls-remote','origin','refs/heads/development').split(/\s/)[0]===sha,'Push development first.');
   needed(gh('repo','view','--json','nameWithOwner','--jq','.nameWithOwner')===repo,'Check the repository owner.');

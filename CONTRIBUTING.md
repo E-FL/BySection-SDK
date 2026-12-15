@@ -19,6 +19,8 @@ npm ci
 npm run hooks:enable
 ```
 
+The local hook rejects changes to an existing release branch or tag, including deletions. It also checks that a new release branch and its tag point to the same development commit. GitHub Actions runs the release policy tests and checks versions and tickets on development pushes. Enable the hook on each machine for checks before a push leaves that checkout.
+
 ## Prepare each push
 
 1. Open a ticket in this repository. Describe what is changing, why, and how to verify it. Include no credentials or customer data.

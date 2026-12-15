@@ -20,6 +20,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
+      - run: node --test scripts/release-policy.test.mjs
       - name: Check version and GitHub ticket
         if: github.event_name == 'push' && github.ref == 'refs/heads/development'
         env:
