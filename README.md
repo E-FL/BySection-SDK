@@ -1,5 +1,7 @@
 # BySection
 
+[Development and releases](CONTRIBUTING.md) · Work on `development` and keep a versioned change record for each push.
+
 TypeScript and React tools for diagrams, workflows, schedules, maps, floor plans and spatial applications. Created and maintained by **Arik Aizikovich** at [E-FL](https://github.com/E-FL).
 
 [Studio Free](https://bysection.studio/studio/index.html?example=automation) · [Documentation](https://bysection.studio/docs/start/) · [Release notes](https://bysection.studio/whats-new/) · [Report a bug](https://github.com/E-FL/BySection-SDK/issues)

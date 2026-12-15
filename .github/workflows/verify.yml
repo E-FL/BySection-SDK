@@ -1,23 +1,41 @@
 name: Verify the published SDK
 on:
   push:
-    branches: [main]
+    branches: [development]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: read
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
+      - name: Check version and GitHub ticket
+        if: github.event_name == 'push' && github.ref == 'refs/heads/development'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ github.event.before }}
+        run: node scripts/version-cycle.mjs check "$PREVIOUS" "$GITHUB_SHA"
+      - id: build
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - run: npm test
       - name: Check the public diagram matches the editable project
         run: node --input-type=module -e "import {readFileSync as read} from 'node:fs'; if (!read('examples/README.md','utf8').includes(read('examples/dist/support.md','utf8').trim())) throw Error('Regenerate the public diagram');"
+      - name: Deliver the verified example files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/development'
+        uses: actions/upload-artifact@v4
+        with:
+          name: examples-${{ steps.build.outputs.version }}
+          path: examples/dist/
+          if-no-files-found: error
+          retention-days: 14

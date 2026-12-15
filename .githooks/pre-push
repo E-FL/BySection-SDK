@@ -1,0 +1,3 @@
+#!/bin/sh
+# Check the actual commits Git is sending, including pushes made with a refspec.
+exec node scripts/version-cycle.mjs pre-push "$@"
