@@ -5,16 +5,26 @@ From the repository root, use Node.js 24, Chrome and `npm ci`. Run one suite at 
 | Command | What it does |
 | --- | --- |
 | `npm test` | Recompute medians and ranges for 39 rows from the archived CSV, then check all 18 elapsed times in graph-results.json. |
-| `npm run bench:graphs` | Run a new RC.10 browser comparison and save the 18 trials to benchmarks/dist/graphs.json. |
+| `npm run bench:graphs` | Run a browser comparison with the installed SDK and save the 18 trials to benchmarks/dist/graphs.json. |
 | `npm run bench:spatial` | Measure the 140 moving sprites and 2,400 projected points in benchmarks/dist/spatial-results.json. |
 
 ## Which results are comparable?
 
-The site shows historical [RC.7 graph trials](https://bysection.studio/compare/) with React Flow 13.1.0. The CSV lets readers check the published arithmetic. The new browser script uses a fresh fixture. Do not compare its raw durations against the earlier harness.
+The site shows current [drag and camera results](https://bysection.studio/compare/drag/) and archived [RC.7 graph trials](https://bysection.studio/compare/) with React Flow 13.1.0. The CSV lets readers check the published arithmetic. Compare elapsed times within the same fixture. The current browser script and the archived RC.7 harness use different fixtures.
 
 The new Chrome script creates the same 504 cards and 431 links for each renderer. It moves a connected card through 84 pointer positions, then pans and zooms across 48 animation frames. It verifies the final position and camera transform. There is one warm-up followed by six measured rounds with rotated order. Times include browser scheduling and automation overhead. The heap sample after garbage collection covers JavaScript allocations only. Review the DOM and WebGL renderers separately for visual fidelity.
 
 Spatial trials share the same transforms and sprite source. Each adapter gets 18 warm-up frames and 90 measured steps. Compare drawing submissions on the same machine. GPU completion and interaction handling are outside the timer. The point test compares projection and depth sorting with a shared painter. It does not time a full 3D scene engine. Archived spatial-results.json describes the RC.9 measurements shown on the site.
+
+## RC.12 results
+
+The [raw six-run sample](rc12-sample.json) covers the same fixture and protocol as the RC.10 example below. These medians describe one Windows machine with Chrome 158.0.8127.109.
+
+| Renderer | Drag (ms) | Pan and zoom (ms) | JS heap (MiB) |
+| --- | ---: | ---: | ---: |
+| React Flow 13.1.0 | 597.00 | 393.35 | 6.24 |
+| BySection Standard | 631.95 | 455.85 | 4.22 |
+| BySection WebGL | 611.05 | 387.65 | 3.28 |
 
 ## Example RC.10 results
 

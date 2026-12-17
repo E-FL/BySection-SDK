@@ -11,7 +11,7 @@
     "hooks:enable": "git config --local core.hooksPath .githooks"
   },
   "dependencies": {
-    "@e-fl/bysection": "https://github.com/E-FL/BySection-SDK/releases/download/v0.9.0-rc.10/e-fl-bysection-0.9.0-rc.10.tgz",
+    "@e-fl/bysection": "https://bysection.studio/downloads/e-fl-bysection-0.9.0-rc.12.tgz",
     "pdf-lib": "1.17.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -27,5 +27,5 @@
     "semver": "7.8.6",
     "three": "0.187.0"
   },
-  "version": "0.9.0-rc.10.dev.2"
+  "version": "0.9.0-rc.12"
 }

@@ -6,12 +6,12 @@ TypeScript and React tools for diagrams, workflows, schedules, maps, floor plans
 
 [Studio Free](https://bysection.studio/studio/index.html?example=automation) · [Documentation](https://bysection.studio/docs/start/) · [Release notes](https://bysection.studio/whats-new/) · [Report a bug](https://github.com/E-FL/BySection-SDK/issues)
 
-## Install RC.10
+## Install RC.12
 
-This is a release candidate. Pin a version and test your app before upgrading. Download the [compiled packages and checksums](https://github.com/E-FL/BySection-SDK/releases/tag/v0.9.0-rc.10) or install directly.
+This is a release candidate. Pin a version and test your app before upgrading. Download the [compiled packages and checksums](https://github.com/E-FL/BySection-SDK/releases/tag/v0.9.0-rc.12) or install directly.
 
 ```sh
-npm install https://github.com/E-FL/BySection-SDK/releases/download/v0.9.0-rc.10/e-fl-bysection-0.9.0-rc.10.tgz
+npm install https://github.com/E-FL/BySection-SDK/releases/download/v0.9.0-rc.12/e-fl-bysection-0.9.0-rc.12.tgz
 ```
 
 [Import by feature](https://bysection.studio/docs/imports/). Use modules independently to keep unnecessary renderers and views out of your application.
@@ -32,7 +32,7 @@ Install Node.js 24 and run `npm ci` followed by `npm test` in this repository. T
 ## Connect an agent
 
 ```sh
-npm install -g https://github.com/E-FL/BySection-SDK/releases/download/v0.9.0-rc.10/e-fl-bysection-mcp-0.9.0-rc.10.tgz
+npm install -g https://github.com/E-FL/BySection-SDK/releases/download/v0.9.0-rc.12/e-fl-bysection-mcp-0.9.0-rc.12.tgz
 ```
 
 ```json
