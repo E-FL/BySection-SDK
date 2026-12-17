@@ -8,6 +8,17 @@ From the repository root, use Node.js 24, Chrome and `npm ci`. Run one suite at 
 | `npm run bench:graphs` | Run a browser comparison with the installed SDK and save the 18 trials to benchmarks/dist/graphs.json. |
 | `npm run bench:spatial` | Measure the 140 moving sprites and 2,400 projected points in benchmarks/dist/spatial-results.json. |
 
+## Reproduce the RC.12 graph run
+
+Install the versioned SDK after running npm ci. This leaves the example lockfile intact.
+
+~~~sh
+npm install --no-save --package-lock=false --ignore-scripts https://bysection.studio/downloads/e-fl-bysection-0.9.0-rc.12.tgz
+npm run bench:graphs
+~~~
+
+The example lockfile uses a GitHub-hosted package for CI. The command above selects the SDK version used by the RC.12 measurements.
+
 ## Which results are comparable?
 
 The site shows current [drag and camera results](https://bysection.studio/compare/drag/) and archived [RC.7 graph trials](https://bysection.studio/compare/) with React Flow 13.1.0. The CSV lets readers check the published arithmetic. Compare elapsed times within the same fixture. The current browser script and the archived RC.7 harness use different fixtures.
